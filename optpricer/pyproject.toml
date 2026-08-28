@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "optpricer"
+version = "1.0.0"
+description = "Option pricing library: analytic Black-Scholes-Merton, lattices, Monte Carlo, American Monte Carlo (LSM + Andersen-Broadie dual), Heston, Merton jump-diffusion, exotics."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.24", "scipy>=1.10"]
+
+[project.optional-dependencies]
+test = ["pytest>=7", "pytest-cov", "hypothesis>=6"]
+accel = ["numba", "joblib"]
+plots = ["matplotlib"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.coverage.run]
+source = ["optpricer"]
+
+[tool.coverage.report]
+exclude_lines = [
+    "pragma: no cover",
+    "if TYPE_CHECKING:",
+    "raise NotImplementedError",
+]

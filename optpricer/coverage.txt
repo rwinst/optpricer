@@ -1,0 +1,27 @@
+........................................................................ [ 34%]
+........................................................................ [ 68%]
+..................................................................       [100%]
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.12.3-final-0 ________________
+
+Name                                      Stmts   Miss  Cover   Missing
+-----------------------------------------------------------------------
+src/optpricer/__init__.py                     8      0   100%
+src/optpricer/american.py                   231      9    96%   169, 196, 199, 288, 313, 427, 449, 486, 552
+src/optpricer/analytic/__init__.py            5      0   100%
+src/optpricer/analytic/black_scholes.py     118      0   100%
+src/optpricer/analytic/exotics.py            51      5    90%   59, 61, 73, 87, 133
+src/optpricer/analytic/implied_vol.py        67      7    90%   124-126, 136, 138-140
+src/optpricer/analytic/semianalytic.py       72      4    94%   97, 99, 101, 148
+src/optpricer/engines.py                    122      0   100%
+src/optpricer/lattice.py                    193     24    88%   61, 97, 104, 112, 144, 188, 194, 198, 212, 229, 258, 274, 315, 317, 326, 349-351, 371-376
+src/optpricer/mc/__init__.py                  0      0   100%
+src/optpricer/mc/engine.py                  214     25    88%   150, 155, 157, 183, 201, 209, 309, 319, 342-346, 364-366, 398-405, 419-420
+src/optpricer/mc/greeks.py                   72      3    96%   94, 121, 172
+src/optpricer/mc/qmc.py                      83      6    93%   62, 88, 92, 112, 141, 173
+src/optpricer/models.py                     189      8    96%   97, 109, 111, 127, 282, 317, 326, 341
+src/optpricer/payoffs.py                     80      6    92%   89, 91, 137, 140, 182, 192
+src/optpricer/types.py                       77      5    94%   89, 96-97, 152-153
+-----------------------------------------------------------------------
+TOTAL                                      1582    102    94%
+210 passed in 12.87s
