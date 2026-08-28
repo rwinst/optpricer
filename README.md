@@ -1,12 +1,12 @@
 # optpricer
 
-A Python options-pricing library with an unusual obsession: **proving its own
-numbers are right.** It prices European and American options through closed
-forms, lattice trees, and Monte Carlo simulation ,  and every price is
+A Python options-pricing library with the goal of proving its own
+numbers are right. It prices European and American options through closed
+forms, lattice trees, and Monte Carlo simulation, and every price is
 cross-checked by an independent method, every error bar is statistically
 tested, and every technique ships with a demonstration of where it breaks.
 
-It also includes a command-line tool that analyzes **real listed options**:
+It also includes a command-line tool that analyzes real listed options:
 pull a live quote, back out the implied volatility, see the Greeks, watch the
 time decay, and compute the probability of every outcome ,  including the odds
 the stock ever touches your breakeven before expiry.
