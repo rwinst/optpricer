@@ -2,13 +2,13 @@
 
 A Python options-pricing library with an unusual obsession: **proving its own
 numbers are right.** It prices European and American options through closed
-forms, lattice trees, and Monte Carlo simulation — and every price is
+forms, lattice trees, and Monte Carlo simulation ,  and every price is
 cross-checked by an independent method, every error bar is statistically
 tested, and every technique ships with a demonstration of where it breaks.
 
 It also includes a command-line tool that analyzes **real listed options**:
 pull a live quote, back out the implied volatility, see the Greeks, watch the
-time decay, and compute the probability of every outcome — including the odds
+time decay, and compute the probability of every outcome ,  including the odds
 the stock ever touches your breakeven before expiry.
 
 ## Highlights
@@ -19,7 +19,7 @@ the stock ever touches your breakeven before expiry.
   Merton jump-diffusion
 - **American options done properly:** Longstaff–Schwartz regression Monte
   Carlo (lower bound) plus an Andersen–Broadie dual (upper bound), so the true
-  price is *bracketed* — a wide gap diagnoses a weak model instead of hiding it
+  price is *bracketed* ,  a wide gap diagnoses a weak model instead of hiding it
 - **Validation as a feature:** 210 tests in ~13 s at 94% line coverage;
   put–call parity to machine precision (~1e-12); convergence *rates* fitted
   and asserted, not eyeballed; a 100-seed statistical test that the Monte
@@ -63,7 +63,7 @@ lsm  = price(am, mkt2, LongstaffSchwartzEngine(GBM(0.20), n_paths=200_000,
 lsm.price <= tree.price <= lsm.diagnostics["upper_bound"]   # True
 ```
 
-Every stochastic engine returns `(price, std_error, ci)` — an estimate
+Every stochastic engine returns `(price, std_error, ci)` ,  an estimate
 without an error bar isn't an estimate. One `price(option, market, engine)`
 entry point; swap the engine, keep everything else.
 
@@ -117,9 +117,9 @@ independently, agreeing to a tenth of a percent.
 |---|---|
 | `optpricer.analytic` | Black–Scholes + 9 Greeks, Black-76, implied-vol solver (Newton + Brent fallback, no-arbitrage checks), barrier / Asian closed forms with discrete-monitoring correction, Heston characteristic function, Merton series |
 | `optpricer.lattice` | CRR, Leisen–Reimer, trinomial trees; American exercise; Richardson extrapolation; early-exercise boundary as output |
-| `optpricer.mc` | exact GBM simulation; antithetic, control variates, importance sampling — independently toggleable and composable; scrambled-Sobol QMC with Brownian bridge; pathwise / likelihood-ratio / finite-difference Greeks |
+| `optpricer.mc` | exact GBM simulation; antithetic, control variates, importance sampling ,  independently toggleable and composable; scrambled-Sobol QMC with Brownian bridge; pathwise / likelihood-ratio / finite-difference Greeks |
 | `optpricer.american` | Longstaff–Schwartz (ITM-only regression, Laguerre basis, two-pass low-bias) and Andersen–Broadie dual upper bound |
-| `optpricer.models` | GBM (exact), Heston (Andersen QE), Merton (exact jumps) — any process composes with any payoff |
+| `optpricer.models` | GBM (exact), Heston (Andersen QE), Merton (exact jumps) ,  any process composes with any payoff |
 | `check_option.py` | the real-market analysis tool built on top of all of it |
 
 ## How it's validated (the interesting part)
@@ -127,21 +127,21 @@ independently, agreeing to a tenth of a percent.
 Most pricing code checks that numbers look reasonable. This library checks
 that they're *right*, using methods that share no code:
 
-- **Independent cross-checks** — the Heston model is priced by both a Fourier
+- **Independent cross-checks** ,  the Heston model is priced by both a Fourier
   characteristic-function method and an Andersen QE path simulator; they must
   agree within Monte Carlo noise, including under a stress case where the
   Feller condition fails.
-- **Error bars are themselves tested** — 100 independent runs must produce
+- **Error bars are themselves tested** ,  100 independent runs must produce
   95% confidence intervals that contain the known answer 88–100 times, and
   the empirical scatter must match the reported standard errors.
-- **Convergence rates are fitted, not asserted loosely** — log-error vs
+- **Convergence rates are fitted, not asserted loosely** ,  log-error vs
   log-steps regression must give CRR a slope near −1 and Leisen–Reimer near
   −2 (measured: −1.00 and −1.98).
-- **Failure modes are demonstrated on purpose** — antithetic variates doing
+- **Failure modes are demonstrated on purpose** ,  antithetic variates doing
   nothing for symmetric payoffs, pathwise Greeks silently failing on digital
   options, Richardson extrapolation backfiring off-center: each is a pinned
   test, so the documentation's warnings are executable.
-- **American prices come with proof** — the LSM lower bound and
+- **American prices come with proof** ,  the LSM lower bound and
   Andersen–Broadie upper bound bracket the independently computed tree value;
   the duality gap shrinks like 1/n_inner exactly as theory predicts (measured:
   0.24 → 0.12 → 0.06 as inner paths double).
@@ -153,25 +153,14 @@ regenerate them with `python studies/benchmark.py`.
 
 `python studies/convergence_study.py` produces, in `studies/out/`:
 
-- `lattice_convergence.png` — fitted convergence rates, and where Richardson
+- `lattice_convergence.png` ,  fitted convergence rates, and where Richardson
   extrapolation helps vs where it amplifies error
-- `mc_convergence.png` — Monte Carlo's n^-1/2 law vs quasi-Monte Carlo
-- `qmc_dimension.png` — QMC's advantage across dimensions (20–84× with the
+- `mc_convergence.png` ,  Monte Carlo's n^-1/2 law vs quasi-Monte Carlo
+- `qmc_dimension.png` ,  QMC's advantage across dimensions (20–84× with the
   Brownian bridge; fading to ~3× without it)
-- `exercise_boundary.png` — the American put's early-exercise boundary,
+- `exercise_boundary.png` ,  the American put's early-exercise boundary,
   including the K·r/q terminal limit when dividends exceed rates
 
-## What this tool won't do — on purpose
-
-It won't find mispricings or predict returns. The probabilities it computes
-are the odds *already embedded in the market price* — which is why the
-simulated mean P/L of a fairly-priced option comes out to ~zero, a fact the
-tool prints rather than hides. What it delivers is measurement: what an
-option is worth under stated assumptions, how sensitive it is, what odds
-you're being charged for, and how fast the clock is costing you. The model
-assumes smooth lognormal motion at constant volatility; real markets jump,
-and implied volatility moves (especially through earnings) — limitations
-documented next to every method they affect.
 
 ## References
 
